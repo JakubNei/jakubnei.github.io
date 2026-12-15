@@ -1,10 +1,11 @@
+# Local preview only. This does not publish to GitHub Pages.
 # https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll
 
-# install required things
+Set-Location $PSScriptRoot
+$ErrorActionPreference = 'Stop'
+
 bundle install
-bundle add webrick
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-
-# run
-start http://127.0.0.1:4000
-bundle exec jekyll serve
+# Build into _site and serve on this machine only. Rebuilds when files change.
+bundle exec jekyll serve --host 127.0.0.1 --port 4000 --open-url --livereload
