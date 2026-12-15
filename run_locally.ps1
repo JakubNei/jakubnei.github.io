@@ -1,4 +1,5 @@
 # Local preview only. This does not publish to GitHub Pages.
+# First-time setup: .\install_prerequisites_for_run_locally.ps1
 # https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/testing-your-github-pages-site-locally-with-jekyll
 
 Set-Location $PSScriptRoot
