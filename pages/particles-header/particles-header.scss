@@ -29,12 +29,22 @@
     color:#FFF;
     position: absolute;
     top: 50%;
-    left: 50%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 24px;
     margin: 0 auto;
-    -webkit-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
+    -webkit-transform: translateY(-50%);
+    transform: translateY(-50%);
+    h1 {
+      margin: 0;
+      line-height: 1.05;
+      font-weight: 700;
+    }
     .site-title {
       font-size: 50px;
+      font-weight: 700;
       display: block;
       line-height: 1;
       color: #FFF;
@@ -43,15 +53,19 @@
         font-size: 76px;
       }
     }
-    .site-description {
-      font-size: 20px;
+    .site-description,
+    .site-description-2 {
       display: block;
-      line-height: 1;
+      font-weight: 700;
+      line-height: 1.15;
       color: #FFF;
-      margin-top: 10px;
-      @media only screen and (min-width:$cut){
-        font-size: 34px;
-      }
+      white-space: nowrap;
+      // Longest line is "Senior Game Programmer / Generalist" (~20em).
+      font-size: min(40px, calc((100vw - 48px) / 20));
+      margin-top: 0.12em;
+    }
+    .site-description {
+      margin-top: 0.28em;
     }
   }
 
@@ -106,10 +120,6 @@
   }
 
   .print-contact {
-    display: none;
-  }
-
-  .site-description-2 {
     display: none;
   }
 
@@ -194,6 +204,7 @@
     .site-description,
     .site-description-2 {
       display: inline;
+      white-space: normal;
       font-size: 12pt;
       font-weight: 400;
       line-height: 1.3;
