@@ -5,8 +5,13 @@
 Set-Location $PSScriptRoot
 $ErrorActionPreference = 'Stop'
 
-bundle install
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+try {
+    bundle install
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-# Build into _site and serve on this machine only. Rebuilds when files change.
-bundle exec jekyll serve --host 127.0.0.1 --port 4000 --open-url --livereload
+    # Build into _site and serve on this machine only. Rebuilds when files change.
+    # --open-url opens the site once Jekyll is ready.
+    bundle exec jekyll serve --host 127.0.0.1 --port 4000 --open-url --livereload
+} finally {
+    cmd /c pause
+}
