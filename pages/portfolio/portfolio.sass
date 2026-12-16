@@ -154,7 +154,7 @@
 				page-break-after: auto
 				h2
 					margin: 13px 0 2px
-					font-size: 12pt
+					font-size: 14pt
 					font-weight: 700
 					letter-spacing: 0.06em
 					text-transform: uppercase
@@ -169,40 +169,26 @@
 				border-radius: 0
 				padding: 8px 0 2px
 				margin: 0
-				break-inside: avoid
-				page-break-inside: avoid
+				break-before: auto
+				page-break-before: auto
+				break-inside: auto
+				page-break-inside: auto
 
 				> img
 					display: none
 
 				> aside
-					display: grid
-					grid-template-columns: minmax(0, 1fr) auto
-					column-gap: 18px
-					align-items: baseline
+					display: block
 					width: 100%
 
-					> h3:not(.role):not(.company)
-						grid-column: 1
-						grid-row: 1
+					> h3, > .role
 						margin: 0
 						font-size: 12pt
 						font-weight: 700
 						color: #191919
 						line-height: 1.25
 
-					> .role
-						grid-column: 1
-						grid-row: 1
-						margin: 0
-						font-size: 12pt
-						font-weight: 700
-						color: #191919
-						line-height: 1.25
-
-					> .company
-						grid-column: 1
-						grid-row: 2
+					> h3.company, > .company
 						margin: 0
 						font-size: 11pt
 						font-weight: 600
@@ -212,29 +198,32 @@
 							color: #0a66c2
 							font-weight: 600
 
-					> .location
-						grid-column: 2
-						grid-row: 1
-						margin: 0
-						font-size: 10.5pt
-						color: #666666
-						text-align: right
-						white-space: nowrap
+					&:has(> .location) > .role,
+					&:has(> .location) > h3:not(.company),
+					&:has(> .when) > .company,
+					&:has(> .when):not(:has(> .company)) > h3,
+					&:has(> .role):not(:has(> .location)) > .role
+						padding-right: 260px
 
-					> .when
-						grid-column: 2
-						grid-row: 1
-						margin: 0
+					> .location, > .when
+						float: right
+						clear: right
+						margin: 0 0 0 16px
 						font-size: 10.5pt
+						line-height: 1.25
 						color: #666666
-						white-space: nowrap
 						text-align: right
+						white-space: nowrap
 
 					&:has(> .company) > .when
-						grid-row: 2
+						margin-top: -13.75pt
 
-					> :not(h3):not(.role):not(.company):not(.when):not(.location)
-						grid-column: 1 / -1
+					&:has(> .company) > .location
+						margin-top: -28.75pt
+
+					&:not(:has(> .company)) > .when,
+					&:has(> .role):not(:has(> .location)) > .when
+						margin-top: -15pt
 
 					br
 						display: none
@@ -243,6 +232,8 @@
 						border: none
 						margin: 4px 0 0
 						padding: 0
+						break-inside: avoid
+						page-break-inside: avoid
 						display: grid
 						grid-template-columns: minmax(0, 1fr) auto
 						column-gap: 18px
